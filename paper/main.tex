@@ -53,13 +53,13 @@ cosines $\cos(2\pi kj/d)$.
 A real symmetric matrix $A$ is \emph{completely positive} (CP) if $A=\sum_{r=1}^N v_rv_r^\top$ for finitely many
 entrywise nonnegative vectors $v_r$, and \emph{doubly nonnegative} (DNN) if it is positive semidefinite and entrywise
 nonnegative. Every CP matrix is DNN, and the two classes coincide exactly in sizes $d\le4$
-(see~\cite[Section~V.1]{GNS} and the reference given there). A $d\times d$ matrix $A$ is \emph{circulant} if
+(see the opening of Section~V and Proposition~V.6 of~\cite{GNS}, and the references given there). A $d\times d$ matrix $A$ is \emph{circulant} if
 $A_{ij}=a_{j-i}$, indices taken modulo $d$, for a vector $a=(a_0,\dots,a_{d-1})$, its \emph{first row}. A real
 symmetric circulant has $a_j=a_{d-j}$ for all $j$.
 
 Gulati, Nechita and Singh~\cite{GNS} studied bipartite quantum states invariant under local cyclic sign
 symmetry. For mixtures of Dicke states with cyclic symmetry, separability and positivity under partial transposition
-become complete positivity and double nonnegativity of a circulant matrix~\cite[Section~V.1]{GNS}. They write
+become complete positivity and double nonnegativity of a circulant matrix~\cite[Section~V, Theorem~V.2]{GNS}. They write
 $\overrightarrow{\CP}_d$ and $\overrightarrow{\DNN}_d$ for the sets of first rows of CP and DNN circulants. On the
 slice $a_0=1$ they proved~\cite[Theorem~V.14]{GNS} that there is $\varepsilon>0$ such that every $a\in
 \overrightarrow{\DNN}_d$ with $\|a-\one\|_2\le\varepsilon$ lies in $\overrightarrow{\CP}_d$, where
@@ -134,7 +134,7 @@ dimensions $17\le d$ below that threshold we do not know which kind comes first.
 numbers.
 
 The upper bound in (a) is simple. Moving the first row along a single Fourier mode of period $d$, the matrix stays
-DNN until the mode carries half of the total power, but it stops being CP when the mode carries the fraction $s_d<1/2$
+DNN at least until the mode carries half of the total power, but it stops being CP when the mode carries the fraction $s_d<1/2$
 (Proposition~\ref{prop:onemode}). The difficulty is the lower bound: every DNN row in the ball has to be shown to be
 CP. Part~(c) shows that no formula of the shape in~(a) can hold for all $d$, because $s_d\sqrt{3/2}\to1/\sqrt6>1/3$.
 The reason is that many Fourier modes whose frequencies are spread out multiplicatively,
