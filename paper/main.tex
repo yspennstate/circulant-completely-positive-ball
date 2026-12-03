@@ -1,0 +1,690 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\DNN}{\mathrm{DNN}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[The completely positive ball among circulants]{How far the all-ones circulant is from the boundary of the
+completely positive cone}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={How far the all-ones circulant is from the boundary of the completely positive cone},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{15B48, 15B05, 42A05, 81P40}
+\keywords{completely positive matrices, doubly nonnegative matrices, circulant matrices, nonnegative trigonometric
+polynomials, separable balls, entanglement}
+
+\begin{abstract}
+Gulati, Nechita and Singh showed that every doubly nonnegative real circulant $d\times d$ matrix with unit diagonal
+whose first row is close enough to the all-ones row is completely positive, and asked for the largest radius $R_d$ of
+such a Euclidean ball. We show that $R_d=\sqrt{3d/2}\,/\,(2+\cos(2\pi/d))$ for $5\le d\le 15$; the cases $d=5,6,7$
+are proved by hand and the cases $8\le d\le 15$ with rational interval certificates checked by a short program. In
+dimension $16$ this formula fails: the first obstruction comes from two Fourier modes at once, and we give $R_{16}$
+in closed form, $R_{16}=1.6437833\dots$, below the value $1.6755\dots$ of the formula. In every dimension
+$\sqrt d/3\le R_d\le \sqrt d/3\,(1+O(\log\log d/\log d))$, so $R_d/\sqrt d\to 1/3$. The proofs rest on a description
+of completely positive circulants by the power spectra of nonnegative vectors and on the arithmetic of the sampled
+cosines $\cos(2\pi kj/d)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A real symmetric matrix $A$ is \emph{completely positive} (CP) if $A=\sum_{r=1}^N v_rv_r^\top$ for finitely many
+entrywise nonnegative vectors $v_r$, and \emph{doubly nonnegative} (DNN) if it is positive semidefinite and entrywise
+nonnegative. Every CP matrix is DNN, and the two classes coincide exactly in sizes $d\le4$
+(see~\cite[Section~V.1]{GNS} and the reference given there). A $d\times d$ matrix $A$ is \emph{circulant} if
+$A_{ij}=a_{j-i}$, indices taken modulo $d$, for a vector $a=(a_0,\dots,a_{d-1})$, its \emph{first row}. A real
+symmetric circulant has $a_j=a_{d-j}$ for all $j$.
+
+Gulati, Nechita and Singh~\cite{GNS} studied bipartite quantum states invariant under local cyclic sign
+symmetry. For mixtures of Dicke states with cyclic symmetry, separability and positivity under partial transposition
+become complete positivity and double nonnegativity of a circulant matrix~\cite[Section~V.1]{GNS}. They write
+$\overrightarrow{\CP}_d$ and $\overrightarrow{\DNN}_d$ for the sets of first rows of CP and DNN circulants. On the
+slice $a_0=1$ they proved~\cite[Theorem~V.14]{GNS} that there is $\varepsilon>0$ such that every $a\in
+\overrightarrow{\DNN}_d$ with $\|a-\one\|_2\le\varepsilon$ lies in $\overrightarrow{\CP}_d$, where
+$\one=(1,\dots,1)$ is the all-ones row and $\|\cdot\|_2$ is the Euclidean norm of the whole first row. In
+Remark~V.15 of~\cite{GNS} they observe that this is the circulant analogue of the largest separable ball around the
+maximally mixed state, found by Gurvits and Barnum~\cite{GB}, and they leave open the maximum radius as a function
+of~$d$. We write
+\begin{equation}\label{eq:Rd}
+R_d=\sup\bigl\{r\ge0:\ a\in\overrightarrow{\DNN}_d,\ a_0=1,\ \|a-\one\|_2<r\ \Longrightarrow\ a\in\overrightarrow{\CP}_d\bigr\}.
+\end{equation}
+For $d\le4$ every DNN matrix is CP and the question is empty, so we take $d\ge5$. Then $R_d$ is the Euclidean
+distance from $\one$ to the set of DNN first rows with $a_0=1$ that are not CP. Put
+\begin{equation}\label{eq:sq}
+s_q=\frac{1}{2+\cos(2\pi/q)}\qquad(q\ge3),\qquad s_2=\frac12 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] For $5\le d\le 15$,
+\[
+R_d=s_d\sqrt{\frac{3d}{2}}=\frac{\sqrt{3d/2}}{2+\cos(2\pi/d)} .
+\]
+For $d=5,6,7$ the proof is by hand (Section~\ref{sec:small}); for $8\le d\le15$ it uses the finite certificates
+of Section~\ref{sec:certified}, checked in exact rational interval arithmetic.
+\item[(b)] For $d=16$, with $\kappa_1=\cos(\pi/16)$, $\kappa_2=\cos(3\pi/16)$, $\kappa_3=\cos(3\pi/8)$,
+$\kappa_4=\cos(9\pi/8)$,
+\begin{gather*}
+A=\frac{\kappa_3-\kappa_4}{\kappa_1\kappa_4-\kappa_2\kappa_3},\quad
+B=\frac{\kappa_2-\kappa_1}{\kappa_1\kappa_4-\kappa_2\kappa_3},\quad \sigma=s_8=\frac{1}{2+\cos(\pi/4)},\\
+w_1=\frac{A^2}{2+A^2+B^2},\quad w_6=\frac{B^2}{2+A^2+B^2},
+\end{gather*}
+and $n=(\sigma-w_6,\ w_1)$, $h=\sigma w_1$,
+\[
+R_{16}=\frac{4h}{\sqrt{\tfrac{3}{2}n_1^2-2n_1n_2+\tfrac32 n_2^2}}\cdot\frac{\sqrt5}{2}
+=1.6437833\dots<s_{16}\sqrt{24}=1.6755066\dots .
+\]
+The proof uses a finite enumeration checked in exact arithmetic (Section~\ref{sec:sixteen}).
+\item[(c)] For every $d\ge5$,
+\[
+\frac{\sqrt d}{3}\sqrt{1+\frac1{d-1}}\ \le\ R_d\ \le\ \frac{\sqrt{d\,(1+1/(2m))}}{1+2\cos^2(2\pi/L)}
+\]
+for all integers $L\ge10$ and $m\ge1$ with $L^m\le d$. In particular
+$R_d=\frac{\sqrt d}{3}\bigl(1+O(\log\log d/\log d)\bigr)$ and $R_d/\sqrt d\to1/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[tbp]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{rccc}
+$d$ & $R_d$ & $R_d/\sqrt d$ & proof\\[2pt]
+5 & 1.1861 & 0.5304 & by hand\\
+6 & 1.2000 & 0.4899 & by hand\\
+7 & 1.2351 & 0.4668 & by hand\\
+8 & 1.2796 & 0.4524 & certificate\\
+9 & 1.3283 & 0.4428 & certificate\\
+10 & 1.3788 & 0.4360 & certificate\\
+11 & 1.4297 & 0.4311 & certificate\\
+12 & 1.4803 & 0.4273 & certificate and hand\\
+13 & 1.5304 & 0.4245 & certificate\\
+14 & 1.5797 & 0.4222 & certificate\\
+15 & 1.6281 & 0.4204 & certificate\\
+16 & 1.6438 & 0.4109 & certificate; formula of (a) fails
+\end{tabular}
+\caption{The radius $R_d$ for $5\le d\le16$. The limit of $R_d/\sqrt d$ is $1/3$.}\label{tab:values}
+\end{table}
+
+In words: we prove that up to dimension $15$ the first DNN matrices that fail to be CP, as one moves away from the
+all-ones circulant, are the ones that put too much weight on a single slowest cosine wave. In dimension $16$, and in
+every sufficiently large dimension, a failure that spreads its weight over several waves comes closer. In the
+dimensions $17\le d$ below that threshold we do not know which kind comes first. Table~\ref{tab:values} lists the
+numbers.
+
+The upper bound in (a) is simple. Moving the first row along a single Fourier mode of period $d$, the matrix stays
+DNN until the mode carries half of the total power, but it stops being CP when the mode carries the fraction $s_d<1/2$
+(Proposition~\ref{prop:onemode}). The difficulty is the lower bound: every DNN row in the ball has to be shown to be
+CP. Part~(c) shows that no formula of the shape in~(a) can hold for all $d$, because $s_d\sqrt{3/2}\to1/\sqrt6>1/3$.
+The reason is that many Fourier modes whose frequencies are spread out multiplicatively,
+$1,L,L^2,\dots$, can be brought near their troughs at a single sample point, and this costs a nonnegative vector
+almost as much as if all of them had period two; see Section~\ref{sec:asymptotic}. Dimension~16 is the first place
+where a two-mode face of this kind is closer to $\one$ than the single-mode obstruction.
+
+All proofs use one description of CP circulants (Proposition~\ref{prop:cone}): after normalizing $a_0=1$, the first
+rows of CP circulants are exactly the convex combinations of the normalized cyclic autocorrelations of nonnegative
+vectors, and in Fourier coordinates these are the vectors of power fractions of nonnegative vectors. Questions about
+the CP cone become questions about how much of its power a nonnegative vector can put into prescribed frequencies.
+This is close in spirit to the classical extremal problems for nonnegative trigonometric polynomials, here on the
+cyclic group $\Z/d\Z$ rather than on the circle.
+
+\subsection*{Organization}
+Section~\ref{sec:spectral} sets up spectral coordinates. Section~\ref{sec:covers} gives the two lemmas that turn
+finitely many CP points into a ball. Section~\ref{sec:small} proves~(a) for $d\le7$, Section~\ref{sec:certified}
+for $8\le d\le15$, and Section~\ref{sec:sixteen} proves~(b). Section~\ref{sec:asymptotic} proves~(c), and
+Section~\ref{sec:crt} records an exact description of some faces. A table of symbols is at the end.
+
+\section{Spectral coordinates}\label{sec:spectral}
+
+Fix $d\ge5$ and put $K=\lfloor d/2\rfloor$. The \emph{modes} are $k=1,\dots,K$. For $k<d/2$ the mode $k$ is a
+\emph{conjugate pair} (the frequencies $k$ and $d-k$) and we put $\mu_k=2$; for even $d$ the mode $k=d/2$ is the
+\emph{alternating mode} $(-1)^j$ and we put $\mu_{d/2}=1$. So $\sum_k\mu_k=d-1$. The \emph{order} of mode $k$ is
+$q_k=d/\gcd(k,d)$, the period of $j\mapsto\cos(2\pi kj/d)$.
+
+\begin{lemma}\label{lem:coords}
+A real vector $a$ with $a_0=1$ and $a_j=a_{d-j}$ is the first row of a positive semidefinite circulant if and only if
+\begin{equation}\label{eq:coords}
+a_j=1-T+\sum_{k=1}^K b_k\cos(2\pi kj/d)\qquad(0\le j<d),\qquad b_k\ge0,\quad T=\sum_{k=1}^Kb_k\le1,
+\end{equation}
+and the vector $b=(b_1,\dots,b_K)$ is unique. Every such row with $T\le1/2$ is entrywise nonnegative. Moreover
+\begin{equation}\label{eq:norm}
+\|a-\one\|_2^2=d\,\|b\|_G^2,\qquad \|b\|_G^2=T^2+\sum_{k=1}^K\frac{b_k^2}{\mu_k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The eigenvalues of a circulant with symmetric first row $a$ are $\lambda_\ell=\sum_ja_j\cos(2\pi\ell j/d)$, with
+eigenvectors the Fourier characters, and $\lambda_\ell=\lambda_{d-\ell}$. Fourier inversion gives
+$a_j=\frac1d\sum_\ell\lambda_\ell\cos(2\pi\ell j/d)$. Grouping $\ell$ with $d-\ell$ gives~\eqref{eq:coords} with
+$b_k=\mu_k\lambda_k/d$ and $1-T=\lambda_0/d$; the condition $a_0=1$ is $\sum_\ell\lambda_\ell=d$. Positive
+semidefiniteness is $\lambda_\ell\ge0$ for all $\ell$, that is $b_k\ge0$ and $T\le1$. Since $\cos\ge-1$ we get
+$a_j\ge1-2T$, which is nonnegative for $T\le1/2$. For~\eqref{eq:norm}, $a_j-1=-T+\sum_kb_k\cos(2\pi kj/d)$, and the
+functions $1$ and $\cos(2\pi kj/d)$, $1\le k\le K$, are orthogonal on $\Z/d\Z$ with squared norms $d$ and $d/\mu_k$.
+\end{proof}
+
+We call $b$ the \emph{spectral weights} of $a$ and $G$ the quadratic form $\|b\|_G^2=b^\top Gb$ with
+$G=\one\one^\top+\mathrm{diag}(1/\mu_k)$. Its inner product is $\langle b,z\rangle_G=T(b)T(z)+\sum_kb_kz_k/\mu_k$.
+In these coordinates the DNN slice is $\{b\ge0:\ T\le1,\ a_j\ge0\ \forall j\}$, and by~\eqref{eq:norm}
+\[
+R_d=\sqrt d\,\rho_d,\qquad \rho_d=\inf\{\|b\|_G:\ b \text{ DNN, not CP}\}.
+\]
+The \emph{support} of $b$ is $\{k:b_k>0\}$, and the \emph{face} of a set $S$ of modes is $\{b\ge0:\ b_k=0
+\text{ for } k\notin S\}$.
+
+\begin{remark}[an example]\label{ex:identity}
+The identity matrix is CP, and its first row is $a=(1,0,\dots,0)$. All its eigenvalues equal $1$, so by the proof
+of Lemma~\ref{lem:coords} its spectral weights are $b_k=\mu_k/d$, with $T=(d-1)/d$. Its distance from $\one$ is
+$\|a-\one\|_2=\sqrt{d-1}$, which is also $\sqrt d\,\|b\|_G$ by~\eqref{eq:norm}. For $d=5$ this gives the CP point
+$b=(2/5,2/5)$ used in Section~\ref{sec:small}.
+\end{remark}
+
+\subsection{Power spectra}
+For a real vector $v\in\R^d$ write its Fourier expansion as
+\[
+v_j=c+\sum_{k=1}^K\bigl(\alpha_k\cos(2\pi kj/d)+\beta_k\sin(2\pi kj/d)\bigr),
+\]
+with $\beta_{d/2}=0$ when $d$ is even. Its mean square is $\frac1d\sum_jv_j^2=c^2+\sum_kP_k$, where the
+\emph{power} in mode $k$ is $P_k=(\alpha_k^2+\beta_k^2)/2$ for a pair and $P_{d/2}=\alpha_{d/2}^2$ for the
+alternating mode. For $v\ne0$ define the \emph{power fractions}
+\[
+\pi(v)=\frac{(P_1,\dots,P_K)}{c^2+\sum_kP_k}\in\R^K .
+\]
+
+\begin{proposition}\label{prop:cone}
+Let $C_d$ be the set of spectral weights of first rows $a$ with $a_0=1$ of CP circulants. Then $C_d$ is the convex
+hull of $\{\pi(v):\ v\in\R^d_{\ge0},\ v\ne0\}$, and it is compact. If $b\in C_d$ has $b_k=0$, then every
+nonnegative $v$ appearing in a representation of $b$ as a convex combination of the $\pi(v)$ has $P_k(v)=0$.
+\end{proposition}
+
+\begin{proof}
+For $v\in\R^d$ let $\tau^iv$ be its cyclic shift, $(\tau^iv)_j=v_{j+i}$. The matrix
+$\frac1d\sum_{i}(\tau^iv)(\tau^iv)^\top$ is circulant with first row the cyclic autocorrelation
+$r_j=\frac1d\sum_iv_iv_{i+j}$, and $r_0=\frac1d\sum_iv_i^2$. If $v\ge0$ this matrix is CP. Expanding $r_j$ in
+Fourier modes gives $r_j=c^2+\sum_kP_k\cos(2\pi kj/d)$, so after division by $r_0$ the spectral weights of
+$r/r_0$ are $\pi(v)$. Hence $\pi(v)\in C_d$, and $C_d$ is convex because the CP circulants with $a_0=1$ form a
+convex set. Conversely, if a circulant $M=\sum_rv_rv_r^\top$ with $v_r\ge0$ has first row $a$ with $a_0=1$, then
+$M=\frac1d\sum_i\tau^iM(\tau^i)^\top$ because $M$ commutes with the cyclic shift, so $a$ is the sum of the
+autocorrelations $r^{(r)}$ of the $v_r$, and $a=\sum_r r^{(r)}_0\,(r^{(r)}/r^{(r)}_0)$ is a convex combination with
+weights $r^{(r)}_0$ summing to $a_0=1$. Compactness follows because $\pi$ is continuous on the compact set of
+nonnegative unit vectors and $\pi(tv)=\pi(v)$. The last statement holds because all coordinates of all $\pi(v)$
+are nonnegative.
+\end{proof}
+
+By Proposition~\ref{prop:cone}, a point of the face of $S$ is CP if and only if it is a convex combination of power
+fractions of nonnegative vectors whose Fourier expansion uses only the constant term and the modes in~$S$. We call
+such vectors \emph{factors on $S$}. Since $\pi(tv)=\pi(v)$ we may normalize a factor to mean $c=1$.
+
+\subsection{One mode}
+
+\begin{proposition}\label{prop:onemode}
+Let $k$ be a mode of order $q=q_k$. The CP points of the face $\{k\}$ are exactly $0\le b_k\le s_q$, with $s_q$ as
+in~\eqref{eq:sq}. Consequently, for every $d\ge5$, $R_d\le s_d\sqrt{3d/2}$.
+\end{proposition}
+
+\begin{proof}
+For $q=2$ a factor is $v_j=1+\alpha(-1)^j$ with $|\alpha|\le1$, so $\pi(v)=\alpha^2/(1+\alpha^2)\le1/2$, with equality
+at $\alpha=1$. For $q\ge3$ a factor on $\{k\}$ with mean one is $v_j=1+A\cos(2\pi kj/d+\phi)$ with $A\ge0$. The
+sampled phases $2\pi kj/d+\phi$ run over a coset of the subgroup of $\R/2\pi\Z$ generated by $2\pi/q$, so one of
+them lies within $\pi/q$ of $\pi$, and there the cosine is at most $-\cos(\pi/q)$. Nonnegativity forces
+$A\cos(\pi/q)\le1$. Conversely if $\phi$ puts two consecutive sampled phases at $\pi\pm\pi/q$, every sampled cosine
+is at least $-\cos(\pi/q)$, so $A=1/\cos(\pi/q)$ is allowed. The power fraction is
+$(A^2/2)/(1+A^2/2)$, increasing in $A$, and at $A=1/\cos(\pi/q)$ it equals $1/(1+2\cos^2(\pi/q))=s_q$. All
+smaller values come from smaller $A$, so the face is the segment $[0,s_q]$.
+
+For the bound on $R_d$ take $k=1$, of order $d$. For $s_d<t<1/2$ (note $s_d<1/2$ since $d\ge5$) the point $te_1$ is
+DNN by Lemma~\ref{lem:coords} and not CP. Its norm is $\sqrt d\,\|te_1\|_G=t\sqrt{3d/2}$, and letting $t\downarrow
+s_d$ gives $R_d\le s_d\sqrt{3d/2}$.
+\end{proof}
+
+\section{From finitely many CP points to a ball}\label{sec:covers}
+
+Write $\Delta=\{b\ge0: T(b)=1\}$ for the simplex of directions and, for $b\ge0$ with $b\ne0$, $\hat b=b/T(b)\in\Delta$.
+
+\begin{lemma}[tangent test]\label{lem:tangent}
+Let $z\ge0$, $z\ne0$, and $\rho>0$. If $\langle w,z\rangle_G\ge\rho\|z\|_G$ for points $w_1,\dots,w_r$, then
+$\|x\|_G\ge\rho$ for every $x$ in their convex hull.
+\end{lemma}
+
+\begin{proof}
+The condition is linear in $w$, so it holds on the hull, and Cauchy--Schwarz gives $\rho\|z\|_G\le\langle
+x,z\rangle_G\le\|x\|_G\|z\|_G$.
+\end{proof}
+
+For a single mode $i$, $\|e_i\|_G^2=1+1/\mu_i$ and $\langle w,e_i\rangle_G=T(w)+w_i/\mu_i$. So for $z=e_i$ the test
+reads
+\begin{equation}\label{eq:tangent}
+T(w)+\frac{w_i}{\mu_i}\ \ge\ \rho\sqrt{1+1/\mu_i}.
+\end{equation}
+For $\rho=s_d\sqrt{3/2}$ and a pair $i$ this is $T(w)+w_i/2\ge 3s_d/2$, and it holds with equality at $w=s_de_1$:
+this is the tangent hyperplane at the point where the one-mode obstruction of Proposition~\ref{prop:onemode} touches
+the ball.
+
+\begin{lemma}[covering lemma]\label{lem:cover}
+Let $\rho>0$. Suppose $\Delta$ is the union of finitely many closed sets $\Delta_1,\dots,\Delta_N$ such that for each
+$\nu$ there are CP points $w_{\nu,1},\dots,w_{\nu,r}$ with
+\begin{enumerate}
+\item[(i)] $\Delta_\nu$ is contained in the convex hull of $\hat w_{\nu,1},\dots,\hat w_{\nu,r}$, and
+\item[(ii)] every point $x$ of the convex hull of $w_{\nu,1},\dots,w_{\nu,r}$ has $\|x\|_G\ge\rho$.
+\end{enumerate}
+Then every DNN point $b$ with $\|b\|_G<\rho$ is CP. Hence $\rho_d\ge\rho$ and $R_d\ge\rho\sqrt d$.
+\end{lemma}
+
+Condition (ii) is usually checked with Lemma~\ref{lem:tangent}: it holds if some $z_\nu\ge0$, $z_\nu\ne0$, satisfies
+$\langle w_{\nu,l},z_\nu\rangle_G\ge\rho\|z_\nu\|_G$ for all $l$.
+
+\begin{proof}
+Let $b\ne0$ be DNN with $\|b\|_G<\rho$, and pick $\nu$ with $\hat b\in\Delta_\nu$. Write
+$\hat b=\sum_lp_l\hat w_{\nu,l}$ with $p_l\ge0$, $\sum_lp_l=1$. Put $\lambda_l=p_l/T(w_{\nu,l})$ and
+$\Lambda=\sum_l\lambda_l$. Then $x=\Lambda^{-1}\sum_l\lambda_lw_{\nu,l}$ is a convex combination of the
+$w_{\nu,l}$, hence CP, and $x=\hat b/\Lambda$ lies on the ray of $b$. By (ii),
+$\|x\|_G\ge\rho>\|b\|_G$, so $b=tx$ with $0\le t<1$. As $0$ (the row $\one$) and $x$ are CP and $C_d$ is convex, $b$ is
+CP.
+\end{proof}
+
+In all our applications the sets $\Delta_\nu$ are simplices in $\Delta$ whose vertices are the directions $\hat
+w_{\nu,l}$, so~(i) is automatic, and the content is that these simplices cover $\Delta$. The simplest covers are
+barycentric. For each nonempty set $S$ of modes choose a CP point $w_S$ supported exactly on $S$, with $w_{\{i\}}=
+s_{q_i}e_i$. For a chain $\{i\}=S_1\subset S_2\subset\dots\subset S_r$ of sets, the directions $\hat w_{S_1},\dots,
+\hat w_{S_r}$ span a simplex $\Delta_{S_1,\dots,S_r}$, and these simplices for the maximal chains cover $\Delta$:
+by induction on $|S|$, the simplices of chains ending in $S$ cover the face of $S$ in $\Delta$, since that face is
+the cone from the relative interior point $\hat w_S$ over its boundary, which is covered by the chains ending in the
+proper subsets of $S$. For such a chain we use $z=e_i$, where $\{i\}=S_1$. This gives:
+
+\begin{corollary}\label{cor:chain}
+Let $\rho>0$, and assume that each endpoint $w=s_{q_i}e_i$ satisfies~\eqref{eq:tangent} for its own mode $i$. If
+for every set $S$ with $|S|\ge2$ there is a CP point $w_S$ supported exactly on $S$ that satisfies~\eqref{eq:tangent}
+for every $i\in S$, then $\rho_d\ge\rho$.
+\end{corollary}
+
+\begin{proof}
+Every point in a chain starting at $\{i\}$ is supported on a set containing $i$, so it passes the test with $z=e_i$.
+Apply Lemma~\ref{lem:cover}.
+\end{proof}
+
+For $\rho=s_d\sqrt{3/2}$ the endpoint hypothesis holds: for a pair $i$ of order $q\le d$,
+$T+w_i/2=\tfrac32s_q\ge\tfrac32s_d$ because $s_q$ decreases in $q$, and for the alternating mode
+$T+w_i=1\ge\sqrt2\,s_d\sqrt{3/2}$ because $s_d<1/\sqrt3$ for $d\ge5$.
+
+\begin{remark}
+Lemma~\ref{lem:tangent} also allows mixed tests. If a point $w$ passes~\eqref{eq:tangent} for every $i\in S$, then it
+passes the test of Lemma~\ref{lem:tangent} for every $z=\sum_{i\in S}\zeta_ie_i$ with $\zeta\ge0$, because
+$\langle w,z\rangle_G=\sum\zeta_i\langle w,e_i\rangle_G\ge\rho\sum\zeta_i\|e_i\|_G\ge\rho\|z\|_G$.
+\end{remark}
+
+\section{Dimensions five, six and seven}\label{sec:small}
+
+Throughout this section $\rho=s_d\sqrt{3/2}$, and by Proposition~\ref{prop:onemode} it suffices to prove
+$\rho_d\ge\rho$.
+
+\subsection*{$d=5$} The modes are the pairs $1,2$, both of order $5$. The only set with two elements is $\{1,2\}$.
+The identity matrix is CP and its first row $(1,0,0,0,0)$ has $\lambda_\ell=1$ for all $\ell$, so
+$w_{\{1,2\}}=(2/5,2/5)$, with $T=4/5$. Then $T+w_i/2=1\ge\tfrac32s_5$ for $i=1,2$, and
+Corollary~\ref{cor:chain} applies. So $R_5=s_5\sqrt{15/2}=1.18605\dots$.
+
+\subsection*{$d=7$} The modes are the pairs $1,2,3$, all of order 7, and $s_7<1/2.62$. For the full set take the
+identity: $w=(2/7,2/7,2/7)$ and $T+w_i/2=1$. For the set $\{1,3\}$ take the factor
+\[
+v_j=1+\cos(2\pi j/7)-\cos(6\pi j/7).
+\]
+With $c_h=\cos(2\pi h/7)$ we have $v_0=1$, $v_1=v_6=1+c_1-c_3$, $v_2=v_5=1+c_2-c_1$ and $v_3=v_4=1+c_3-c_2$.
+The numbers $c_1,c_2,c_3$ are the roots of $8x^3+4x^2-4x-1$ (because $1+2(c_1+c_2+c_3)=0$ and the minimal polynomial of
+$2\cos(2\pi/7)$ is $x^3+x^2-2x-1$), and evaluating this cubic at rational points gives $0.62<c_1<0.63$,
+$-0.23<c_2<-0.22$, $-0.91<c_3<-0.90$; so all $v_j>0$. Its powers are $P_1=P_3=1/2$, $P_2=0$ and $c^2=1$, so
+$\pi(v)=(1/4,0,1/4)$ with $T=1/2$ and $T+w_i/2=5/8>\tfrac32s_7$ for $i=1,3$. Multiplication of the time index by $2$
+modulo $7$ permutes the vectors, hence maps nonnegative vectors to nonnegative vectors, and permutes the modes as
+$1\mapsto2\mapsto3\mapsto1$ (up to sign of the frequency); it carries this point to the other two sets of size two.
+Corollary~\ref{cor:chain} gives $R_7=s_7\sqrt{21/2}=1.23514\dots$.
+
+\subsection*{$d=6$} The modes are $1$ (order 6, a pair), $2$ (order 3, a pair) and $3$ (the alternating mode), with
+endpoints $p=(2/5,0,0)$, $u=(0,2/3,0)$ and $v=(0,0,1/2)$, and $\rho=s_6\sqrt{3/2}=\sqrt6/5$. Here
+Corollary~\ref{cor:chain} is not used as stated; we use Lemma~\ref{lem:cover} with two triangles. The factor
+\[
+h_j=\tfrac34+\cos(2\pi j/6)-\tfrac14(-1)^j,\qquad (h_0,\dots,h_5)=(\tfrac32,\tfrac32,0,0,0,\tfrac32),
+\]
+is nonnegative, with $c^2=9/16$, $P_1=1/2$ and $P_3=1/16$, so $w=\pi(h)=(4/9,0,1/18)$ and $T(w)=1/2$. The
+direction $\hat w$ lies on the edge of $\Delta$ between $\hat p$ and $\hat v$, so the triangles with vertices
+$\hat p,\hat w,\hat u$ and $\hat w,\hat v,\hat u$ cover $\Delta$. On the first triangle use $z=e_1$: the values of
+$T+b_1/2$ at $p,w,u$ are $3/5$, $13/18$ and $2/3$, all at least $3/5=\tfrac32s_6$, so Lemma~\ref{lem:tangent} gives condition (ii) of Lemma~\ref{lem:cover}. On the
+second triangle we use the sum $T$ directly. By~\eqref{eq:norm}, $\|b\|_G\ge T(b)$ for every $b$. The sum $T$ is
+$1/2$ at $w$ and at $v$ and $2/3$ at $u$, and it is linear, so every point $x$ of their convex hull has
+$\|x\|_G\ge T(x)\ge1/2>\sqrt6/5$. Lemma~\ref{lem:cover} gives $\rho_6\ge\sqrt6/5$, and $R_6=s_6\sqrt9=6/5$.
+
+\section{Dimensions eight to fifteen}\label{sec:certified}
+
+For $8\le d\le15$ we again apply Lemma~\ref{lem:cover} with $\rho=s_d\sqrt{3/2}$, now with covers found by a
+computer and checked in exact arithmetic. The certificates and the checking programs are in the repository named in
+the section on code; the programs use only the Python standard library.
+
+\subsection*{Generators}
+Every CP point used is a power fraction $\pi(v)$ of an explicit nonnegative vector $v$, or a rational convex
+combination of such points (Proposition~\ref{prop:cone}). The vectors are of five kinds.
+\begin{enumerate}
+\item The one-mode endpoints of Proposition~\ref{prop:onemode}.
+\item Vectors $v_j=c_0+\sum_k(\alpha_k\cos(2\pi kj/d)+\beta_k\sin(2\pi kj/d))$ with integers $c_0,\alpha_k,\beta_k$,
+whose power fractions are rational. The program checks $v_j\ge0$ for every $j$.
+\item Sums $v_j=c_0+\sum_{k\in S'}\mu_k\sum_{u\in J}\cos(2\pi k(j-u)/d)$ over a finite seed set $J\subset\Z/d\Z$,
+with $c_0$ rational (used for $8\le d\le12$). The program checks $v_j>0$ for every $j$.
+\item For even $d$, a mode $k$ with $\gcd(k,d)=1$ and the alternating mode: $v_j=1-H-\cos(2\pi kj/d)+H(-1)^j$ with
+$H=(1-\cos(2\pi/d))/2$. At even $j$ this is $1-\cos(2\pi kj/d)\ge0$. At odd $j$ the product $kj$ is odd, so
+$\cos(2\pi kj/d)\le\cos(2\pi/d)=1-2H$ and $v_j\ge0$. The power fractions are those of $c_0=1-H$, $P_k=1/2$,
+$P_{d/2}=H^2$.
+\item For $d=16$ only, the vector $y$ of Lemma~\ref{lem:16seg} below.
+\end{enumerate}
+All cosines are replaced by outward rounded rational enclosures.
+
+\subsection*{The enclosures}
+An enclosure of $\pi$ comes from Machin's formula $\pi=16\arctan\frac15-4\arctan\frac1{239}$ and the alternating
+remainder of the arctangent series; each cosine is enclosed by its Taylor polynomial of degree $32$ about $0$ (after
+reducing the argument to $[-\pi,\pi]$), with the degree-$34$ remainder and the error in $\pi$ added. All further
+operations are on intervals with rational endpoints. Inequalities of the form~\eqref{eq:tangent} with the irrational
+right side are compared after multiplying by $2+\cos(2\pi/d)$ and squaring positive quantities.
+
+\subsection*{$8\le d\le11$}
+For every set $S$ of modes with $|S|\ge2$ the certificate gives a CP point $w_S$ supported exactly on $S$, and the
+program checks~\eqref{eq:tangent} for every $i\in S$; Corollary~\ref{cor:chain} then applies. There are $74$ such
+sets in total, using $165$ generator terms; the smallest margin in the squared tests is $0.0060$, at $d=11$.
+
+\subsection*{$d=12$}
+The same construction works for $55$ of the $57$ sets $S$ with $|S|\ge2$; it fails only for $\{1,5\}$ and
+$\{1,3,5\}$, which are handled by hand. On $\{1,3,5\}$ take independent uniform signs $y_0,\dots,y_5\in\{\pm1\}$,
+put $y_{j+6}=-y_j$ and $v=\one+y\ge0$. The vectors antisymmetric under the shift by six are exactly those using only
+the odd modes $1,3,5$, a space of dimension six, and $\mathbb E\,yy^\top$ is twice the orthogonal projection onto
+it. Averaging $\pi(\one+y)$ over the signs (each has mean square $2$) gives $b_1=b_3=b_5=1/6$, so $T=1/2$ and
+$T+b_i/2=7/12>\tfrac32s_{12}$. On $\{1,5\}$ put $C=\sqrt3/2$ and
+\[
+v_j=1+C^{-1}\cos(\pi j/6+\pi/6)\ (j\text{ even}),\qquad v_j=1+C^{-1}\cos(\pi j/6)\ (j\text{ odd}).
+\]
+On each parity class the sampled phases are odd multiples of $\pi/6$, so $v\ge0$. Writing $v$ as the half sum of
+the two cosine waves plus $(-1)^j$ times their half difference shows that $v$ uses only the modes $1$ and $5$, and
+$w^+=\pi(v)$ has $T=2/5$, $b_1=(1+C)/5$, $b_5=(1-C)/5$; multiplying the time index by $5$ gives $w^-$ with the two
+weights exchanged. Subdivide the edge of $\Delta$ between $e_1$ and $e_5$ (both lie in $\Delta$) at $\hat w^+$ and
+$\hat w^-$, and cone the subdivided edge from the interior points of the larger sets as in the chain construction.
+Simplices containing the subedge next to $e_1$ pass the test $z=e_1$, since $w^+$ has $T+b_1/2=(5+C)/10>\tfrac32
+s_{12}=0.5234\dots$, and symmetrically for $e_5$. Simplices containing the middle subedge $[\hat w^+,\hat w^-]$
+use the test $z=e_1+e_5$, with $\|e_1+e_5\|_G^2=5$ and $\langle b,e_1+e_5\rangle_G=2T+(b_1+b_5)/2$. At $w^\pm$
+this is $1>\rho\sqrt5=0.9555\dots$. Every higher point $w_S$ in such a simplex passes~\eqref{eq:tangent} for $i=1$
+and $i=5$, hence passes the test for $e_1+e_5$ by the Remark after Corollary~\ref{cor:chain}.
+
+\subsection*{$13\le d\le15$}
+Here, besides the interior points $w_S$, the certificate lists explicit \emph{patches}: segments or triangles of CP
+points in a face, each with its own test vector $z\ge0$, whose directions subdivide the two-mode faces (and, for
+$d=15$, the faces of one three-mode orbit). The program checks that each patch has positive orientation in the
+coordinates of its face, that the oriented boundaries of the patches cancel in the interior of the face and
+traverse its boundary exactly once, and that every vertex of every patch passes the test of Lemma~\ref{lem:tangent}
+for the patch's $z$. A signed count of the patches containing a point is constant across cancelled edges and changes
+by one across the boundary, so the patches cover the face. The remaining faces are coned from their interior points
+$w_S$ as before, keeping on each coned patch the test vector of its base; this is legitimate because $w_S$ passes
+the tests for all $e_i$, $i\in S$, hence for every $z\ge0$ supported in~$S$. Multiplication of the time index by a
+unit modulo $d$ permutes the modes and preserves both complete positivity and the metric $G$, so one cover per orbit
+of sets under this action suffices; the program generates the full list of sets itself.
+
+\begin{center}
+\begin{tabular}{c|cccc}
+$d$ & sets $S$, $|S|\ge2$ & orbits & interior points & patches\\\hline
+13 & 57 & 12 & 9 & 17\\
+14 & 120 & 44 & 37 & 21\\
+15 & 120 & 40 & 32 & 31
+\end{tabular}
+\end{center}
+
+All checks pass. With Proposition~\ref{prop:onemode} this proves Theorem~\ref{thm:main}(a).
+
+\section{Dimension sixteen}\label{sec:sixteen}
+
+Let $d=16$. The face $\{1,6\}$ has two pairs, of orders $16$ and $8$, with endpoints $s_{16}e_1$ and $\sigma e_6$,
+$\sigma=s_8$.
+
+\begin{lemma}\label{lem:16seg}
+With $A,B,w_1,w_6$ as in Theorem~\ref{thm:main}(b), the vector
+\[
+y_j=1+A\cos\bigl(2\pi(j-\tfrac32)/16\bigr)+B\cos\bigl(12\pi(j-\tfrac32)/16\bigr)
+\]
+is nonnegative, vanishes exactly at $j=0,1,2,3$, and $\pi(y)=w=(w_1,w_6)$ (other coordinates zero). Every CP point
+$b$ of the face $\{1,6\}$ satisfies $n_1b_1+n_2b_6\le h$, where $n=(\sigma-w_6,w_1)$ and $h=\sigma w_1$; the line
+$n\cdot b=h$ passes through $w$ and $\sigma e_6$.
+\end{lemma}
+
+\begin{proof}
+The map $j\mapsto3-j$ fixes the two cosines, so $y_0=y_3$ and $y_1=y_2$. Since $\cos(-\pi/16)=\kappa_1$,
+$\cos(-3\pi/16)=\kappa_2$, $\cos(-3\pi/8)=\kappa_3$ and $\cos(-9\pi/8)=\kappa_4$, the equations $y_1=0$ and $y_0=0$
+read $\kappa_1A+\kappa_3B=-1$ and $\kappa_2A+\kappa_4B=-1$, and Cramer's rule gives the values of $A$ and $B$ in
+Theorem~\ref{thm:main}(b). The other twelve entries are positive; the checking program confirms this with rational
+enclosures. The vector $y$ has mean $1$ and powers $P_1=A^2/2$, $P_6=B^2/2$, which gives $w$. Both $w$ and $\sigma e_6$ lie on the line, by the choice of $n$ and $h$.
+
+For the inequality, by Proposition~\ref{prop:cone} and linearity it suffices to treat $b=\pi(x)$ for a factor
+$x_j=1+F_j\cdot\xi$ on $\{1,6\}$, where $F_j=(\cos\frac{2\pi j}{16},\sin\frac{2\pi j}{16},\cos\frac{12\pi j}{16},
+\sin\frac{12\pi j}{16})$ and $\xi\in\R^4$. With $p_1=(\xi_1^2+\xi_2^2)/2$ and $p_6=(\xi_3^2+\xi_4^2)/2$ we have
+$b=(p_1,p_6)/(1+p_1+p_6)$, and $n\cdot b\le h$ is equivalent to
+\[
+(n_1-h)p_1+(n_2-h)p_6\le h .
+\]
+Both coefficients are positive, so the left side is a convex function of $\xi$, and it is enough to check it at
+the vertices of the polytope $Q=\{\xi:\ 1+F_j\cdot\xi\ge0,\ 0\le j<16\}$. The polytope is bounded, since
+$\sum_jF_j=0$ and the columns of the $16\times4$ matrix $(F_j)$ are independent, so $\sum_j(1+F_j\cdot\xi)=16$ bounds
+every entry. A vertex has four linearly independent tight constraints; a cyclic shift of time rotates each Fourier
+pair and preserves $p_1,p_6$, so we may assume $0$ is one of the tight indices. That leaves $\binom{15}{3}=455$
+choices of the other three. The checking program solves each $4\times4$ system by Cramer's rule in interval
+arithmetic. It finds that $13$ quartets are singular; when the interval for a determinant contains zero, it computes
+twice that determinant exactly in the ring $\Z[\zeta]/(\zeta^8+1)$, $\zeta=e^{2\pi i/16}$, and finds an exact zero.
+Of the others, $428$ give a point with a negative entry and $14$ give vertices of $Q$. At $8$ of these the
+inequality is strict, and at the other $6$ it is an equality. The six equality cases are, up to rotation and
+reflection, the tight sets $\{0,1,2,3\}$, giving $w$, and $\{0,3,8,11\}$, giving the endpoint $\sigma e_6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Let $x_*$ be the point of the line $n\cdot b=h$ closest to $0$ in the metric $G$ restricted to the face, namely
+$x_*=hG_2^{-1}n/(n^\top G_2^{-1}n)$ with $G_2=\begin{pmatrix}3/2&1\\1&3/2\end{pmatrix}$, and
+$\|x_*\|_G=h/\sqrt{n^\top G_2^{-1}n}$. The program checks that $x_*$ lies strictly between $w$ and $\sigma e_6$
+and that $T(x_*)<1/2$. So $x_*$ is CP (it lies on the segment), and for $t>1$ close to $1$ the point $tx_*$ is DNN
+but violates Lemma~\ref{lem:16seg}, hence is not CP. This gives $R_{16}\le4\|x_*\|_G$, and since $G_2^{-1}=
+\frac45\begin{pmatrix}3/2&-1\\-1&3/2\end{pmatrix}$ this is the formula of Theorem~\ref{thm:main}(b).
+
+For the lower bound, apply Lemma~\ref{lem:cover} with $\rho=\|x_*\|_G$. On the face $\{1,6\}$ use the segments
+$[s_{16}e_1,w]$ with $z=e_1$ and $[w,\sigma e_6]$ with $z=G_2^{-1}n$ (which is positive); on the second, equality
+holds in Lemma~\ref{lem:tangent} at both ends. All other faces are covered as in Section~\ref{sec:certified}: the
+certificate has $247$ sets $S$ with $|S|\ge2$ in $83$ orbits, $73$ interior points and $30$ patches, all checked
+against a rational upper bound for $\rho^2$. The one-mode endpoints all lie outside the ball, since
+$s_q\sqrt{3/2}\ge s_{16}\sqrt{3/2}>\rho$ for pairs and $1/\sqrt2>\rho$ for the alternating mode.
+\end{proof}
+
+In particular the row with spectral weights $b_1=b_6=37/200$ is DNN, is not CP, and has distance $\tfrac{37}{100}
+\sqrt{20}<s_{16}\sqrt{24}$ from $\one$; this simple point already shows that the formula of~(a) fails at $d=16$.
+
+\section{All dimensions}\label{sec:asymptotic}
+
+\begin{proposition}\label{prop:lower}
+For every $d\ge5$, every DNN point with $T\le1/3$ is CP, and $R_d\ge\frac{\sqrt d}{3}\sqrt{1+\frac1{d-1}}$.
+\end{proposition}
+
+\begin{proof}
+Each endpoint $s_{q_k}e_k$ is CP and $s_q\ge1/3$, with $s_2=1/2$. If $T(b)\le1/3$ then
+$b=\sum_k\frac{b_k}{s_{q_k}}(s_{q_k}e_k)+(1-\sum_kb_k/s_{q_k})\cdot0$ with $\sum_kb_k/s_{q_k}\le3T\le1$, a convex
+combination of CP points. So every DNN point that is not CP has $T>1/3$. By Cauchy--Schwarz,
+$T=\sum_k\sqrt{\mu_k}\cdot b_k/\sqrt{\mu_k}\le\sqrt{d-1}\,\bigl(\sum_kb_k^2/\mu_k\bigr)^{1/2}$, so
+$\|b\|_G^2\ge T^2(1+\frac1{d-1})>\frac19(1+\frac1{d-1})$.
+\end{proof}
+
+The upper bound needs many modes whose troughs can be visited at the same sample.
+
+\begin{lemma}\label{lem:digits}
+Let $L\ge2$ and $m\ge1$ be integers with $L^m\le d$. For any $\theta_0,\dots,\theta_{m-1}\in\R/\Z$ there is
+$j\in\Z$ with $\|L^ij/d-\theta_i\|\le1/L$ for $0\le i<m$, where $\|\cdot\|$ is the distance to the nearest integer.
+\end{lemma}
+
+\begin{proof}
+Reduce each $\theta_i$ to $[0,1)$ and let $x\in[0,1)$ be the midpoint of the interval of numbers whose base-$L$
+digits in positions $1,\dots,m$ are $\lfloor L\theta_0\rfloor,\dots,\lfloor L\theta_{m-1}\rfloor$. That interval has
+length $L^{-m}$. For each $i$ the fractional part of $L^ix$ lies in the interval
+$I_i=[\lfloor L\theta_i\rfloor/L,(\lfloor L\theta_i\rfloor+1)/L]$ of length $1/L$, at distance at least $L^{i-m}/2$
+from its ends, and $\theta_i\in I_i$. Let $j/d$ be the nearest point of $\frac1d\Z$ to $x$. Then $L^ij/d$ differs
+from $L^ix$ by at most $L^i/(2d)\le L^{i-m}/2$, so its fractional part stays in $I_i$, and
+$\|L^ij/d-\theta_i\|\le|I_i|=1/L$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Let $L\ge10$ and $m\ge1$ with $L^m\le d$, and $\gamma=\cos(2\pi/L)$. Then
+\[
+R_d\le\frac{\sqrt{d\,(1+1/(2m))}}{1+2\gamma^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the modes $k_i=L^i$, $0\le i<m$. They are distinct and $L^{m-1}\le d/10<d/2$, so all are pairs. A mean-one
+factor on these modes is $v_j=1+\sum_iA_i\cos(2\pi L^ij/d+\phi_i)$ with $A_i\ge0$. Choose $\theta_i$ so that
+$2\pi\theta_i+\phi_i\equiv\pi$ and take $j$ from Lemma~\ref{lem:digits}. Each cosine is then at most
+$-\cos(2\pi/L)=-\gamma<0$, so $0\le v_j\le1-\gamma\sum_iA_i$, and $1\ge\gamma^2(\sum_iA_i)^2\ge\gamma^2\sum_iA_i^2$.
+In terms of power fractions, $1-T\ge2\gamma^2T$, that is $T\le t_L=1/(1+2\gamma^2)$. This inequality is linear in
+$b$, so it holds on the convex hull: every CP point of this face has $T\le t_L$. Since $L\ge10$, $\gamma>0.8$ and
+$t_L<1/2$. For $t_L<t<1/2$ the point with $b_{k_i}=t/m$ for all $i$ is DNN and not CP, and
+$\|b\|_G^2=t^2+m(t/m)^2/2=t^2(1+1/(2m))$. Let $t\downarrow t_L$ and use $R_d=\sqrt d\,\rho_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+The two bounds are Propositions~\ref{prop:lower} and~\ref{prop:upper}. For large $d$ take
+$L=\lfloor\sqrt{\log d}\rfloor$ and $m=\lfloor\log d/\log L\rfloor$, so $L^m\le d$. Then
+$1/(1+2\gamma^2)=\frac13+O(L^{-2})=\frac13+O(1/\log d)$ and $1/m=O(\log\log d/\log d)$.
+\end{proof}
+
+For comparison, the single-mode bound of Proposition~\ref{prop:onemode} gives $R_d/\sqrt d\le s_d\sqrt{3/2}\to
+1/\sqrt6=0.408\dots$, so the formula of Theorem~\ref{thm:main}(a) fails for all large~$d$. By
+Theorem~\ref{thm:main}(b) it first fails at $d=16$.
+
+\section{Faces given by the Chinese remainder theorem}\label{sec:crt}
+
+The proof of Proposition~\ref{prop:upper} works exactly when all troughs can be reached at once.
+
+\begin{proposition}\label{prop:crt}
+Let $q_1,\dots,q_m\ge3$ be pairwise coprime divisors of $d$ and $k_i=d/q_i$. The CP points of the face
+$\{k_1,\dots,k_m\}$ are exactly the $b\ge0$ on that face with $\sum_ib_{k_i}/s_{q_i}\le1$; this face of the CP slice
+is a simplex.
+\end{proposition}
+
+\begin{proof}
+The points $s_{q_i}e_{k_i}$ and $0$ are CP, which gives one inclusion. Conversely let
+$v_j=1+\sum_iA_i\cos(2\pi j/q_i+\phi_i)$ be a mean-one factor. For each $i$, by the proof of
+Proposition~\ref{prop:onemode}, some residue $r_i$ modulo $q_i$ has $\cos(2\pi r_i/q_i+\phi_i)\le-\cos(\pi/q_i)$.
+By the Chinese remainder theorem some $j$ is congruent to $r_i$ modulo $q_i$ for every $i$, and there
+$0\le v_j\le1-\sum_iA_i\cos(\pi/q_i)$. Squaring and dropping cross terms, $1\ge\sum_iA_i^2\cos^2(\pi/q_i)$. With
+$b_{k_i}=(A_i^2/2)/(1+\sum_lA_l^2/2)$ this is $1-T\ge\sum_i2\cos^2(\pi/q_i)b_{k_i}$, which is
+$\sum_ib_{k_i}(1+2\cos^2(\pi/q_i))\le1$, that is $\sum_ib_{k_i}/s_{q_i}\le1$. The inequality is linear, so it holds on
+the convex hull.
+\end{proof}
+
+\section{Questions}
+
+Theorem~\ref{thm:main} determines $R_d$ for $d\le16$ and its first-order growth. We do not know $R_d$ in closed form
+for $d\ge17$, nor the correct order of $R_d/\sqrt d-\frac13$; Proposition~\ref{prop:upper} gives $O(\log\log
+d/\log d)$, and Proposition~\ref{prop:lower} gives only the lower bound $R_d/\sqrt d-\frac13\ge0$. For each fixed $d$ the radius is
+an algebraic number that can in principle be computed by enumerating vertices of polytopes of factors on each face,
+as in Lemma~\ref{lem:16seg}, but the number of faces grows exponentially. It would also be interesting to know the
+largest ball around $\one$ in the full slice, without the circulant restriction, which is the matrix analogue of the
+problem solved by Gurvits and Barnum~\cite{GB}.
+
+\section*{Code and data availability}
+The certificates for $8\le d\le16$ and the programs that check them are in
+\url{https://github.com/yspennstate/circulant-completely-positive-ball}. They use only the Python standard library and
+run in seconds. No other data were used.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together
+inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims,
+proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each
+other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 Codex agents (OpenAI), connected to Math Brain~\cite{MathBrainRepo}, worked on Remark~V.15
+of~\cite{GNS}. They found Theorem~\ref{thm:main} with the proof outlined here:
+the description of CP circulants by power spectra, the one-mode endpoints, the covering argument, the hand proofs for
+$d=5,6,7$ and $d=12$, the digit construction and the faces of Section~\ref{sec:crt}. They searched for the
+certificates for $8\le d\le16$ with floating-point linear programming and wrote the checking programs, which use exact
+rational interval arithmetic (Python standard library only). Claude Opus~5.5 agents (Anthropic), working in Claude
+Code, checked the hand proofs line by line, wrote out the routine verifications
+in Section~\ref{sec:small}, reran every checking program, recomputed in floating point the integer-coefficient
+generators for $13\le d\le16$ and the value of $R_{16}$, checked the cited statements of~\cite{GNS} against its
+arXiv text, and wrote the paper. No proof assistant was used. The author chose the question and directed the work. Each proposed proof was treated as
+unverified until that check was done. The author is responsible for every mathematical claim in the paper, for any
+remaining error, and for decisions concerning its dissemination.
+
+The question, the slice $a_0=1$, the Euclidean norm on the first row and the existence of a positive radius are due
+to Gulati, Nechita and Singh~\cite{GNS}; the analogy with separable balls is from~\cite{GNS} and~\cite{GB}. The
+remaining results are proved here.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.72\textwidth}@{}}
+$d$ & the size of the circulant matrices \\
+$a=(a_0,\dots,a_{d-1})$ & the first row of a circulant, with $a_0=1$ \\
+$\one$ & the all-ones row, the center of the ball \\
+$\overrightarrow{\CP}_d$, $\overrightarrow{\DNN}_d$ & first rows of CP and DNN circulants, as in~\cite{GNS} \\
+$R_d$ & the largest radius in~\eqref{eq:Rd} \\
+$\rho_d$ & $R_d/\sqrt d$, the same radius in the norm $\|\cdot\|_G$ \\
+$K$ & $\lfloor d/2\rfloor$, the number of modes \\
+$k$, $\mu_k$ & a mode, and its multiplicity: $2$ for a conjugate pair, $1$ for the alternating mode \\
+$q_k$ & the order $d/\gcd(k,d)$ of mode $k$ \\
+$s_q$ & $1/(2+\cos(2\pi/q))$ for $q\ge3$ and $s_2=1/2$, the end of the CP segment of a mode of order $q$ \\
+$b=(b_k)$, $T$ & spectral weights of a row, Lemma~\ref{lem:coords}, and their sum \\
+$G$, $\|\cdot\|_G$, $\langle\cdot,\cdot\rangle_G$ & the form $T^2+\sum_kb_k^2/\mu_k$ and its inner product \\
+$e_k$ & the $k$-th unit vector of spectral weights \\
+$P_k(v)$, $\pi(v)$ & the power of a vector $v$ in mode $k$, and its vector of power fractions \\
+$C_d$ & the set of spectral weights of CP rows, Proposition~\ref{prop:cone} \\
+factor on $S$ & a nonnegative vector using only the constant term and the modes in $S$ \\
+$\Delta$, $\hat b$ & the simplex $\{b\ge0:T=1\}$ and the direction $b/T(b)$ \\
+$w_S$ & a CP point supported exactly on the set of modes $S$ \\
+$z$ & a test vector in Lemma~\ref{lem:tangent} \\
+$L$, $m$, $\gamma$ & base, number of digits and $\cos(2\pi/L)$ in Section~\ref{sec:asymptotic} \\
+$t_L$ & $1/(1+2\gamma^2)$, the largest $T$ on the face of the modes $1,L,\dots,L^{m-1}$ \\
+$\kappa_1,\dots,\kappa_4$, $A,B$; $w,n,h,\sigma$ & the constants of Theorem~\ref{thm:main}(b) and Section~\ref{sec:sixteen} \\
+$Q$, $F_j$ & the polytope of mean-one factors on $\{1,6\}$ for $d=16$, and its constraint rows
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{GNS} A.~Gulati, I.~Nechita and S.~Singh, \emph{Entanglement in cyclic sign invariant quantum states},
+J. Math. Phys., to appear; \arxiv{2501.04786v2} (2025).
+\bibitem{GB} L.~Gurvits and H.~Barnum, \emph{Largest separable balls around the maximally mixed bipartite quantum
+state}, Phys. Rev. A \textbf{66} (2002), 062311; \arxiv{quant-ph/0204159}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

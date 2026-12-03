@@ -1,0 +1,25 @@
+$ python check_certificates.py
+d=8 faces=11 factor terms=23 squared-test margin > 0.1363563
+d=9 faces=11 factor terms=22 squared-test margin > 1.21214
+d=10 faces=26 factor terms=64 squared-test margin > 0.03190583
+d=11 faces=26 factor terms=56 squared-test margin > 0.006066509
+verified 74 nonsingleton faces and 165 factor terms
+partial d=12, explicitly excluding (1,5) and (1,3,5)
+d=12 faces=55 factor terms=153 squared-test margin > 0.05744094
+verified 55 nonsingleton faces and 153 factor terms
+$ python check_twelve.py
+d=12 two-mode autocorrelation 12 lags; three-mode autocorrelation 64 factors, 12 lags
+d=12 all three tangent/edge margin inequalities passed by rational enclosures
+$ python check_sixteen.py
+d=16 quartets=455 singular=13 infeasible=428 retained=14
+largest upper enclosure < 0.58578643764; certified bound 293/500
+target b1=b6=37/200 is DNN, outside CP, inside the single-mode radius
+$ python check_faces.py
+d=13 nonsingleton supports=57 unit orbits=12 mixtures=9 patch simplices=17
+d=14 nonsingleton supports=120 unit orbits=44 mixtures=37 patch simplices=21
+d=15 nonsingleton supports=120 unit orbits=40 mixtures=32 patch simplices=31
+d=16 nonsingleton supports=247 unit orbits=83 mixtures=73 patch simplices=30
+Every directional cover and all tangent inequalities passed with rational enclosures.
+$ python check_16.py
+d=16 independent active-row check: singular, excluded, on supporting line, strictly below: 13 428 6 8
+1.643783332 < R_16 < 1.643783340; critical Fourier pairs 1 and 6
