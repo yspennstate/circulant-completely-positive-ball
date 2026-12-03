@@ -1,8 +1,10 @@
 # How far the all-ones circulant is from the boundary of the completely positive cone
 
 Paper and certificates for the question in Remark V.15 of Gulati, Nechita and Singh
-(arXiv:2501.04786): the radius of the largest ball, in the full first-row norm, around the
+(J. Math. Phys. 66 (2025) 122202, arXiv:2501.04786): the radius of the largest ball, in the full first-row norm, around the
 all-ones vector inside the completely positive circulant slice of order d.
+
+Paper: https://doi.org/10.5281/zenodo.24774886
 
 - `paper/` the paper (`main.tex`, `main.pdf`).
 - `certs_8_12/` certificates for 8 <= d <= 12 (`certificates.json`, `partial_dimension_12.json`)
